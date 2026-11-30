@@ -18,22 +18,6 @@ import { AuthService } from '../../../core/services/auth.service';
             <p>Sign in to access your saved skincare rituals, track delivery, and unlock member rewards.</p>
           </div>
 
-          <!-- Demo Quick Fill Assist Bar -->
-          <div class="demo-fill-box">
-            <span class="demo-tag">DEMO MODE ONE-CLICK FILL:</span>
-            <div class="demo-buttons">
-              <button type="button" class="btn-demo-pill" (click)="fillAdmin()">
-                🔑 Admin Demo (admin&#64;rubycare.com)
-              </button>
-              <button type="button" class="btn-demo-pill" (click)="fillManager()">
-                🛡️ Manager Demo (manager&#64;rubycare.com)
-              </button>
-              <button type="button" class="btn-demo-pill" (click)="fillCustomer()">
-                👤 Customer Demo (customer&#64;rubycare.com)
-              </button>
-            </div>
-          </div>
-
           <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="auth-form">
             <div class="form-group">
               <label class="form-label" for="loginEmail">Email Address</label>
@@ -121,46 +105,6 @@ import { AuthService } from '../../../core/services/auth.service';
       }
     }
 
-    .demo-fill-box {
-      background: var(--color-soft-white, #E8E7DF);
-      border: 1px dashed var(--color-sage-border, rgba(165, 179, 135, 0.5));
-      border-radius: var(--radius-sm, 10px);
-      padding: 0.85rem;
-      margin-bottom: 1.75rem;
-
-      .demo-tag {
-        font-size: 0.7rem;
-        font-weight: 700;
-        letter-spacing: 0.08em;
-        color: var(--color-sage-dark, #7D8E60);
-        display: block;
-        margin-bottom: 0.4rem;
-      }
-
-      .demo-buttons {
-        display: flex;
-        flex-direction: column;
-        gap: 0.35rem;
-
-        .btn-demo-pill {
-          background: var(--color-soft-white-pure, #FAF9F5);
-          border: 1px solid var(--color-border, rgba(46, 61, 40, 0.1));
-          border-radius: var(--radius-xs, 6px);
-          font-size: 0.775rem;
-          padding: 0.35rem 0.65rem;
-          text-align: left;
-          cursor: pointer;
-          color: var(--color-deep-olive, #2E3D28);
-          transition: all 0.15s;
-
-          &:hover {
-            background: var(--color-sage-soft, rgba(165, 179, 135, 0.2));
-            border-color: var(--color-sage, #A5B387);
-          }
-        }
-      }
-    }
-
     .password-label-row {
       display: flex;
       justify-content: space-between;
@@ -213,27 +157,6 @@ export class LoginComponent implements OnInit {
 
   get f() {
     return this.loginForm.controls;
-  }
-
-  public fillAdmin(): void {
-    this.loginForm.patchValue({
-      email: 'admin@rubycare.com',
-      password: 'Admin@123'
-    });
-  }
-
-  public fillManager(): void {
-    this.loginForm.patchValue({
-      email: 'manager@rubycare.com',
-      password: 'Admin@123'
-    });
-  }
-
-  public fillCustomer(): void {
-    this.loginForm.patchValue({
-      email: 'customer@rubycare.com',
-      password: 'Customer@123'
-    });
   }
 
   public onSubmit(): void {

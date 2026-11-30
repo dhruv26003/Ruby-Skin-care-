@@ -109,40 +109,60 @@ Designed and engineered as a final-year college capstone project showcasing mode
 
 ---
 
-## 🚀 Quick Start Guide (Windows)
+## 🚀 Setup, Transfer & Step-by-Step Run Guide (Windows)
 
-### Prerequisites
-- Node.js LTS (v20+ or v24+ recommended)
-- npm (v10+ or v11+)
-- Optional: MongoDB running on `mongodb://127.0.0.1:27017/glowcare` (not required; automatic demo in-memory fallback engages if offline)
+### 1. Software to Download & Install (New Laptop Setup)
+1. **Node.js (LTS Version — Required):** [https://nodejs.org/](https://nodejs.org/) *(Download the LTS installer and click Next → Install; this also installs `npm`).*
+2. **Visual Studio Code (Recommended IDE):** [https://code.visualstudio.com/](https://code.visualstudio.com/)
+3. **MongoDB Community Server (Optional):** [https://www.mongodb.com/try/download/community](https://www.mongodb.com/try/download/community)  
+   *(Not required: if MongoDB is not installed or running, the backend automatically switches to **Demo In-Memory Mode**).*
+4. **Git (Optional — only if cloning from GitHub):** [https://git-scm.com/](https://git-scm.com/)
 
-### 1. Running the Backend REST API
-Open a command prompt or PowerShell terminal in `glowcare/glowcare-backend`:
+### 2. Transferring the Project to Another Laptop
+- Copy the entire `glowcare` folder (`glowcare-backend` + `glowcare-frontend`).
+- **Faster Copy Tip:** Delete `glowcare-backend/node_modules` and `glowcare-frontend/node_modules` before copying via USB/ZIP, then run `npm install` on the new laptop.
+- **Environment File:** Ensure `glowcare-backend/.env` is present (if missing, copy `glowcare-backend/.env.example` and rename it to `.env`).
+
+### 3. Step-by-Step: How to Run the Project
+
+Open the `glowcare` folder in **VS Code**, then open **two separate terminals** (`Ctrl + ~` and click `+` for the second terminal):
+
+#### Step 1: Install & Start the Backend REST API (Terminal 1)
 ```powershell
-# Navigate to backend directory
-cd "d:\project\skin care website\glowcare\glowcare-backend"
+# 1. Go to the backend folder
+cd glowcare-backend
 
-# Install dependencies (already executed)
+# 2. Install backend packages (required once on a new laptop)
 npm install
 
-# Start the backend server (runs on port 5000)
+# 3. Optional: Seed MongoDB if you installed MongoDB locally
+# npm run seed
+
+# 4. Start the backend server (runs on http://localhost:5000)
 npm start
 ```
-The server will start on **`http://localhost:5000`**.
 
-### 2. Running the Angular Frontend
-Open a second command prompt or PowerShell terminal in `glowcare/glowcare-frontend`:
+#### Step 2: Install & Start the Angular Frontend (Terminal 2)
 ```powershell
-# Navigate to frontend directory
-cd "d:\project\skin care website\glowcare\glowcare-frontend"
+# 1. Go to the frontend folder
+cd glowcare-frontend
 
-# Install dependencies (already executed)
+# 2. Install frontend packages (required once on a new laptop)
 npm install
 
-# Start the Angular dev server (runs on port 4200)
+# 3. Start the Angular dev server (runs on http://localhost:4200)
 npm start
 ```
-The application will be accessible at **`http://localhost:4200`**.
+
+#### Step 3: Open in Browser
+Open Chrome or Edge and go to: **`http://localhost:4200/`**  
+*(Backend API health check: `http://localhost:5000/api/health`)*
+
+#### Troubleshooting (PowerShell Script Execution Error)
+If Windows PowerShell shows `"running scripts is disabled on this system"` when running `npm`, run this once in PowerShell and retry:
+```powershell
+Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned
+```
 
 ---
 
@@ -150,10 +170,9 @@ The application will be accessible at **`http://localhost:4200`**.
 
 | Role | Email | Password | Access Rights |
 | :--- | :--- | :--- | :--- |
-| **Store Administrator** | `admin@glowcare.com` | `Admin@123` | Full access to `/admin` dashboard, inventory CRUD, order status updater, review moderation. |
-| **Demo Customer** | `customer@glowcare.com` | `Customer@123` | Order history, saved addresses, wishlist, reviews. |
-
-*Tip: The `/login` page includes one-click autofill buttons for both accounts.*
+| **Store Administrator** | `admin@rubycare.com` | `Admin@123` | Full access to `/admin` dashboard, inventory CRUD, order status updater, review moderation. |
+| **Store Manager** | `manager@rubycare.com` | `Admin@123` | Admin dashboard access. |
+| **Demo Customer** | `customer@rubycare.com` | `Customer@123` | Order history, saved addresses, wishlist, reviews. |
 
 ---
 
