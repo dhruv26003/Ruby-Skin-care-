@@ -84,7 +84,7 @@ import { AuthService } from '../../../core/services/auth.service';
       display: flex;
       align-items: center;
       padding: 3rem 0;
-      background: linear-gradient(180deg, var(--color-ivory, #faf7f2) 0%, var(--color-beige, #f4efe6) 100%);
+      background: var(--color-soft-white, #E8E7DF);
     }
 
     .auth-container {
@@ -92,11 +92,11 @@ import { AuthService } from '../../../core/services/auth.service';
     }
 
     .auth-card {
-      background: var(--color-white, #fff);
-      border: 1px solid var(--color-border, #e8e2d8);
-      border-radius: var(--radius-xl, 30px);
+      background: var(--color-soft-white-pure, #FAF9F5);
+      border: 1px solid var(--color-border, rgba(46, 61, 40, 0.12));
+      border-radius: var(--radius-xl, 36px);
       padding: clamp(2rem, 5vw, 3rem);
-      box-shadow: 0 15px 40px rgba(28, 33, 30, 0.06);
+      box-shadow: 0 18px 45px rgba(46, 61, 40, 0.08);
     }
 
     .auth-header {
@@ -109,14 +109,22 @@ import { AuthService } from '../../../core/services/auth.service';
         margin-bottom: 0.5rem;
       }
 
-      h1 { font-size: 1.85rem; margin-bottom: 0.5rem; }
-      p { font-size: 0.9rem; line-height: 1.5; }
+      h1 {
+        font-size: 2rem;
+        margin-bottom: 0.5rem;
+        color: var(--color-deep-olive, #2E3D28);
+      }
+      p {
+        font-size: 0.9rem;
+        line-height: 1.5;
+        color: var(--color-muted, #5C6B55);
+      }
     }
 
     .demo-fill-box {
-      background: var(--color-beige, #f4efe6);
-      border: 1px dashed var(--color-accent-gold, #c6a779);
-      border-radius: var(--radius-sm, 8px);
+      background: var(--color-soft-white, #E8E7DF);
+      border: 1px dashed var(--color-sage-border, rgba(165, 179, 135, 0.5));
+      border-radius: var(--radius-sm, 10px);
       padding: 0.85rem;
       margin-bottom: 1.75rem;
 
@@ -124,7 +132,7 @@ import { AuthService } from '../../../core/services/auth.service';
         font-size: 0.7rem;
         font-weight: 700;
         letter-spacing: 0.08em;
-        color: #8c6a38;
+        color: var(--color-sage-dark, #7D8E60);
         display: block;
         margin-bottom: 0.4rem;
       }
@@ -135,19 +143,19 @@ import { AuthService } from '../../../core/services/auth.service';
         gap: 0.35rem;
 
         .btn-demo-pill {
-          background: var(--color-white, #fff);
-          border: 1px solid var(--color-border, #e8e2d8);
-          border-radius: var(--radius-xs, 4px);
+          background: var(--color-soft-white-pure, #FAF9F5);
+          border: 1px solid var(--color-border, rgba(46, 61, 40, 0.1));
+          border-radius: var(--radius-xs, 6px);
           font-size: 0.775rem;
           padding: 0.35rem 0.65rem;
           text-align: left;
           cursor: pointer;
-          color: var(--color-charcoal, #1c211e);
+          color: var(--color-deep-olive, #2E3D28);
           transition: all 0.15s;
 
           &:hover {
-            background: var(--color-primary-soft, rgba(78, 107, 93, 0.1));
-            border-color: var(--color-primary, #4e6b5d);
+            background: var(--color-sage-soft, rgba(165, 179, 135, 0.2));
+            border-color: var(--color-sage, #A5B387);
           }
         }
       }
@@ -160,7 +168,7 @@ import { AuthService } from '../../../core/services/auth.service';
 
       .forgot-link {
         font-size: 0.75rem;
-        color: var(--color-primary, #4e6b5d);
+        color: var(--color-sage-dark, #7D8E60);
         text-decoration: underline;
       }
     }
@@ -174,11 +182,12 @@ import { AuthService } from '../../../core/services/auth.service';
       text-align: center;
       margin-top: 2rem;
       padding-top: 1.5rem;
-      border-top: 1px solid var(--color-border, #e8e2d8);
+      border-top: 1px solid var(--color-border, rgba(46, 61, 40, 0.1));
       font-size: 0.875rem;
+      color: var(--color-muted, #5C6B55);
 
       a {
-        color: var(--color-primary, #4e6b5d);
+        color: var(--color-deep-olive, #2E3D28);
         font-weight: 600;
       }
     }

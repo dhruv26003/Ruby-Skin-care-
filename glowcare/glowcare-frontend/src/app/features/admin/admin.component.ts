@@ -738,9 +738,9 @@ import { ContactMessage, Review } from '../../core/models/common.model';
       display: flex;
       width: 100%;
       height: 100vh;
-      background: #fbf9f6;
+      background: var(--color-soft-white, #E8E7DF);
       font-family: var(--font-sans, 'Plus Jakarta Sans', system-ui, sans-serif);
-      color: #1c211e;
+      color: #2E3D28;
       overflow: hidden;
     }
 
@@ -750,11 +750,11 @@ import { ContactMessage, Review } from '../../core/models/common.model';
     .admin-sidebar {
       width: 250px;
       min-width: 250px;
-      background: #14211a;
+      background: var(--color-deep-olive, #2E3D28);
       color: #ffffff;
       display: flex;
       flex-direction: column;
-      border-right: 1px solid rgba(255, 255, 255, 0.08);
+      border-right: 1px solid rgba(165, 179, 135, 0.25);
       z-index: 100;
       transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
     }
@@ -884,14 +884,14 @@ import { ContactMessage, Review } from '../../core/models/common.model';
       }
 
       &.active {
-        background: #4e6b5d;
-        color: #ffffff;
-        font-weight: 600;
-        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+        background: var(--color-sage, #A5B387);
+        color: var(--color-deep-olive, #2E3D28);
+        font-weight: 700;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 
         .nav-badge {
-          background: rgba(255, 255, 255, 0.25);
-          color: #ffffff;
+          background: var(--color-deep-olive, #2E3D28);
+          color: #FAF9F5;
         }
       }
     }
@@ -1115,22 +1115,22 @@ import { ContactMessage, Review } from '../../core/models/common.model';
       grid-template-columns: repeat(4, 1fr);
       gap: 1rem;
       padding: 1rem 1.5rem;
-      background: #faf7f2;
-      border-bottom: 1px solid #ede7dc;
+      background: var(--color-soft-white, #E8E7DF);
+      border-bottom: 1px solid rgba(165, 179, 135, 0.35);
 
       .kpi-chip {
         background: #ffffff;
-        border: 1px solid #e8e2d8;
+        border: 1px solid rgba(165, 179, 135, 0.3);
         border-radius: 10px;
         padding: 0.65rem 0.85rem;
         display: flex;
         align-items: center;
         gap: 0.75rem;
-        box-shadow: 0 1px 3px rgba(28, 33, 30, 0.03);
+        box-shadow: 0 1px 3px rgba(46, 61, 40, 0.05);
 
         .kpi-icon {
           font-size: 1.35rem;
-          background: #f4efe6;
+          background: rgba(165, 179, 135, 0.2);
           width: 38px;
           height: 38px;
           border-radius: 8px;
@@ -1148,7 +1148,7 @@ import { ContactMessage, Review } from '../../core/models/common.model';
         .kpi-label {
           font-size: 0.68rem;
           font-weight: 600;
-          color: #646d68;
+          color: #5B6B55;
           text-transform: uppercase;
           letter-spacing: 0.04em;
         }
@@ -1156,7 +1156,7 @@ import { ContactMessage, Review } from '../../core/models/common.model';
         .kpi-val {
           font-size: 1.15rem;
           font-weight: 700;
-          color: #1c211e;
+          color: #2E3D28;
 
           &.sales-val {
             display: flex;
@@ -1165,7 +1165,7 @@ import { ContactMessage, Review } from '../../core/models/common.model';
 
             .cur-symbol {
               font-size: 1rem;
-              color: #4e6b5d;
+              color: var(--color-deep-olive, #2E3D28);
               font-weight: 600;
             }
           }
@@ -1211,12 +1211,12 @@ import { ContactMessage, Review } from '../../core/models/common.model';
 
         .count-pill {
           font-size: 0.75rem;
-          font-weight: 600;
-          background: #f4efe6;
-          color: #4e6b5d;
+          font-weight: 700;
+          background: rgba(165, 179, 135, 0.25);
+          color: var(--color-deep-olive, #2E3D28);
           padding: 0.25rem 0.65rem;
           border-radius: 9999px;
-          border: 1px solid #e8e2d8;
+          border: 1px solid var(--color-sage, #A5B387);
         }
       }
     }
@@ -1244,9 +1244,9 @@ import { ContactMessage, Review } from '../../core/models/common.model';
         font-weight: 700;
         text-transform: uppercase;
         letter-spacing: 0.05em;
-        color: #4e6b5d;
-        background: #f7f3ec;
-        border-bottom: 1px solid #e8e2d8;
+        color: var(--color-deep-olive, #2E3D28);
+        background: #E8E7DF;
+        border-bottom: 1px solid rgba(165, 179, 135, 0.35);
         white-space: nowrap;
       }
 
@@ -1325,9 +1325,9 @@ import { ContactMessage, Review } from '../../core/models/common.model';
       transition: all 0.15s;
 
       &:hover {
-        background: #4e6b5d;
+        background: var(--color-deep-olive, #2E3D28);
         color: #ffffff;
-        border-color: #4e6b5d;
+        border-color: var(--color-deep-olive, #2E3D28);
       }
     }
 
@@ -1354,8 +1354,9 @@ import { ContactMessage, Review } from '../../core/models/common.model';
 
     .category-chip {
       font-size: 0.725rem;
-      color: #4e6b5d;
-      background: rgba(78, 107, 93, 0.08);
+      color: var(--color-deep-olive, #2E3D28);
+      background: rgba(165, 179, 135, 0.22);
+      border: 1px solid rgba(165, 179, 135, 0.4);
       padding: 0.15rem 0.5rem;
       border-radius: 4px;
       white-space: nowrap;
@@ -1536,7 +1537,7 @@ import { ContactMessage, Review } from '../../core/models/common.model';
         outline: none;
 
         &:focus {
-          border-color: #4e6b5d;
+          border-color: var(--color-deep-olive, #2E3D28);
         }
       }
     }
@@ -1551,7 +1552,7 @@ import { ContactMessage, Review } from '../../core/models/common.model';
       width: 32px;
       height: 32px;
       border-radius: 50%;
-      background: #4e6b5d;
+      background: var(--color-deep-olive, #2E3D28);
       color: #ffffff;
       display: inline-flex;
       align-items: center;

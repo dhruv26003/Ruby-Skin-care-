@@ -56,18 +56,25 @@ import { Product } from '../../core/models/product.model';
   `,
   styles: [`
     .wishlist-hero {
-      background: linear-gradient(180deg, var(--color-ivory, #faf7f2) 0%, var(--color-beige, #f4efe6) 100%);
-      padding: 3rem 0;
+      background: var(--color-soft-white, #E8E7DF);
+      padding: 3.5rem 0;
       text-align: center;
-      border-bottom: 1px solid var(--color-border, #e8e2d8);
+      border-bottom: 1px solid var(--color-border, rgba(46, 61, 40, 0.1));
 
       .hero-sub {
-        font-size: 0.775rem;
-        letter-spacing: 0.15em;
+        font-size: 0.75rem;
+        letter-spacing: 0.2em;
         font-weight: 700;
-        color: var(--color-accent-gold, #c6a779);
+        color: var(--color-sage-dark, #7D8E60);
         display: block;
         margin-bottom: 0.5rem;
+      }
+
+      h1 {
+        color: var(--color-deep-olive, #2E3D28);
+      }
+      p {
+        color: var(--color-muted, #5C6B55);
       }
     }
 
@@ -77,12 +84,12 @@ import { Product } from '../../core/models/product.model';
       align-items: center;
       margin-bottom: 2rem;
       padding-bottom: 1rem;
-      border-bottom: 1px solid var(--color-border, #e8e2d8);
+      border-bottom: 1px solid var(--color-border, rgba(46, 61, 40, 0.1));
 
       .count-text {
         font-size: 0.9rem;
-        color: var(--color-muted, #646d68);
-        font-weight: 500;
+        color: var(--color-deep-olive, #2E3D28);
+        font-weight: 600;
       }
     }
 

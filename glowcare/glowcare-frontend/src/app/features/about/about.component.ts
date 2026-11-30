@@ -77,22 +77,30 @@ import { RouterModule } from '@angular/router';
   `,
   styles: [`
     .about-hero {
-      background: linear-gradient(180deg, var(--color-ivory, #faf7f2) 0%, var(--color-beige, #f4efe6) 100%);
+      background: var(--color-soft-white, #E8E7DF);
       padding: 3.5rem 0;
       text-align: center;
-      border-bottom: 1px solid var(--color-border, #e8e2d8);
+      border-bottom: 1px solid var(--color-border, rgba(46, 61, 40, 0.1));
 
       .hero-sub {
-        font-size: 0.775rem;
-        letter-spacing: 0.15em;
+        font-size: 0.75rem;
+        letter-spacing: 0.2em;
         font-weight: 700;
-        color: var(--color-accent-gold, #c6a779);
+        color: var(--color-sage-dark, #7D8E60);
         display: block;
         margin-bottom: 0.5rem;
       }
 
-      h1 { margin-bottom: 0.75rem; }
-      p { max-width: 620px; margin: 0 auto; font-size: 1.05rem; }
+      h1 {
+        margin-bottom: 0.75rem;
+        color: var(--color-deep-olive, #2E3D28);
+      }
+      p {
+        max-width: 620px;
+        margin: 0 auto;
+        font-size: 1.05rem;
+        color: var(--color-muted, #5C6B55);
+      }
     }
 
     .story-grid {
@@ -104,9 +112,10 @@ import { RouterModule } from '@angular/router';
     }
 
     .story-media {
-      border-radius: var(--radius-xl, 30px);
+      border-radius: var(--radius-xl, 36px);
       overflow: hidden;
-      box-shadow: 0 15px 40px rgba(78, 107, 93, 0.12);
+      box-shadow: 0 16px 45px rgba(46, 61, 40, 0.12);
+      border: 1px solid var(--color-border, rgba(46, 61, 40, 0.1));
 
       .story-img {
         width: 100%;
@@ -117,35 +126,44 @@ import { RouterModule } from '@angular/router';
 
     .story-content {
       .story-tag {
-        font-size: 0.8rem;
+        font-size: 0.75rem;
         font-weight: 700;
-        letter-spacing: 0.15em;
-        color: var(--color-accent-gold, #c6a779);
+        letter-spacing: 0.18em;
+        color: var(--color-sage-dark, #7D8E60);
         display: block;
         margin-bottom: 0.5rem;
       }
 
-      h2 { margin-bottom: 1.25rem; }
-      p { font-size: 1.05rem; line-height: 1.8; margin-bottom: 1.25rem; }
+      h2 {
+        margin-bottom: 1.25rem;
+        color: var(--color-deep-olive, #2E3D28);
+      }
+      p {
+        font-size: 1.05rem;
+        line-height: 1.8;
+        margin-bottom: 1.25rem;
+        color: var(--color-muted, #5C6B55);
+      }
 
       .stat-highlight {
         margin-top: 2rem;
         padding: 1.25rem 1.75rem;
-        background: var(--color-beige, #f4efe6);
-        border-radius: var(--radius-md, 14px);
+        background: var(--color-soft-white, #E8E7DF);
+        border: 1px solid var(--color-border, rgba(46, 61, 40, 0.1));
+        border-radius: var(--radius-md, 16px);
         display: flex;
         align-items: center;
         gap: 1.25rem;
 
         strong {
-          font-family: var(--font-serif, Georgia, serif);
+          font-family: var(--font-display, Georgia, serif);
           font-size: 2.2rem;
-          color: var(--color-primary, #4e6b5d);
+          color: var(--color-deep-olive, #2E3D28);
         }
 
         span {
           font-size: 0.875rem;
-          color: var(--color-charcoal, #1c211e);
+          color: var(--color-deep-olive, #2E3D28);
           font-weight: 500;
         }
       }
@@ -158,24 +176,39 @@ import { RouterModule } from '@angular/router';
     }
 
     .pillar-card {
-      background: var(--color-white, #fff);
-      border: 1px solid var(--color-border, #e8e2d8);
-      border-radius: var(--radius-md, 14px);
+      background: var(--color-soft-white-pure, #FAF9F5);
+      border: 1px solid var(--color-border, rgba(46, 61, 40, 0.1));
+      border-radius: var(--radius-md, 16px);
       padding: 2.25rem;
       position: relative;
+      transition: all 0.3s ease;
+
+      &:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 12px 30px rgba(46, 61, 40, 0.08);
+        border-color: var(--color-sage, #A5B387);
+      }
 
       .pillar-number {
-        font-family: var(--font-serif, Georgia, serif);
+        font-family: var(--font-display, Georgia, serif);
         font-size: 2.5rem;
-        color: var(--color-accent-gold, #c6a779);
-        opacity: 0.6;
+        color: var(--color-sage, #A5B387);
         display: block;
         margin-bottom: 0.75rem;
         line-height: 1;
+        font-weight: 700;
       }
 
-      h3 { margin-bottom: 0.75rem; font-size: 1.25rem; }
-      p { font-size: 0.925rem; line-height: 1.7; }
+      h3 {
+        margin-bottom: 0.75rem;
+        font-size: 1.25rem;
+        color: var(--color-deep-olive, #2E3D28);
+      }
+      p {
+        font-size: 0.925rem;
+        line-height: 1.7;
+        color: var(--color-muted, #5C6B55);
+      }
     }
 
     @media (max-width: 992px) {

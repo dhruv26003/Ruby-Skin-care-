@@ -27,9 +27,10 @@ export interface Product {
 
 export interface ProductsResponse {
   success: boolean;
-  count: number;
+  count?: number;
   total: number;
   page: number;
+  limit?: number;
   totalPages: number;
   products: Product[];
 }

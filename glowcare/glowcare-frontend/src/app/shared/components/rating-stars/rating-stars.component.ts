@@ -38,30 +38,30 @@ import { CommonModule } from '@angular/common';
     }
 
     .star-icon {
-      color: #dfd8cb;
+      color: rgba(46, 61, 40, 0.18);
       transition: color 0.15s;
 
       &.filled {
-        color: #d4a359;
-        fill: #d4a359;
+        color: var(--color-sage-dark, #7D8E60);
+        fill: var(--color-sage-dark, #7D8E60);
       }
 
       &.half {
-        color: #d4a359;
-        fill: url(#halfGradient);
+        color: var(--color-sage-dark, #7D8E60);
+        fill: var(--color-sage, #A5B387);
       }
     }
 
     .rating-number {
       font-size: 0.85rem;
-      font-weight: 600;
-      color: var(--color-charcoal, #1c211e);
+      font-weight: 700;
+      color: var(--color-deep-olive, #2E3D28);
       margin-left: 0.25rem;
     }
 
     .review-count {
       font-size: 0.8rem;
-      color: var(--color-muted, #646d68);
+      color: var(--color-muted, #5C6B55);
       margin-left: 0.15rem;
     }
   `]

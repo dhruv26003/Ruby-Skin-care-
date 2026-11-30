@@ -298,18 +298,22 @@ import { ToastService } from '../../core/services/toast.service';
   `,
   styles: [`
     .checkout-hero {
-      background: linear-gradient(180deg, var(--color-ivory, #faf7f2) 0%, var(--color-beige, #f4efe6) 100%);
-      padding: 3rem 0;
+      background: var(--color-soft-white, #E8E7DF);
+      padding: 3.5rem 0;
       text-align: center;
-      border-bottom: 1px solid var(--color-border, #e8e2d8);
+      border-bottom: 1px solid var(--color-border, rgba(46, 61, 40, 0.1));
 
       .hero-sub {
-        font-size: 0.775rem;
-        letter-spacing: 0.15em;
+        font-size: 0.75rem;
+        letter-spacing: 0.2em;
         font-weight: 700;
-        color: var(--color-accent-gold, #c6a779);
+        color: var(--color-sage-dark, #7D8E60);
         display: block;
         margin-bottom: 0.5rem;
+      }
+
+      h1 {
+        color: var(--color-deep-olive, #2E3D28);
       }
     }
 
@@ -317,13 +321,13 @@ import { ToastService } from '../../core/services/toast.service';
       display: flex;
       align-items: center;
       gap: 1rem;
-      background: #e9f2ee;
-      border: 1px solid #c2dbd0;
-      border-radius: var(--radius-md, 14px);
+      background: var(--color-soft-white, #E8E7DF);
+      border: 1px solid var(--color-sage-border, rgba(165, 179, 135, 0.45));
+      border-radius: var(--radius-md, 16px);
       padding: 1.25rem 1.75rem;
       margin-bottom: 2.5rem;
       font-size: 0.875rem;
-      color: var(--color-primary-dark, #2f4339);
+      color: var(--color-deep-olive, #2E3D28);
 
       .notice-icon { font-size: 1.5rem; }
     }
@@ -342,9 +346,9 @@ import { ToastService } from '../../core/services/toast.service';
     }
 
     .form-card {
-      background: var(--color-white, #fff);
-      border: 1px solid var(--color-border, #e8e2d8);
-      border-radius: var(--radius-md, 14px);
+      background: var(--color-soft-white-pure, #FAF9F5);
+      border: 1px solid var(--color-border, rgba(46, 61, 40, 0.1));
+      border-radius: var(--radius-md, 16px);
       padding: 2rem;
 
       .card-title-row {
@@ -353,14 +357,14 @@ import { ToastService } from '../../core/services/toast.service';
         gap: 0.75rem;
         margin-bottom: 1.5rem;
         padding-bottom: 1rem;
-        border-bottom: 1px solid var(--color-border-subtle, #f0ebe2);
+        border-bottom: 1px solid var(--color-border-subtle, rgba(165, 179, 135, 0.25));
 
         .step-num {
           width: 28px;
           height: 28px;
           border-radius: 50%;
-          background: var(--color-primary, #4e6b5d);
-          color: var(--color-white, #fff);
+          background: var(--color-deep-olive, #2E3D28);
+          color: var(--color-soft-white-pure, #FAF9F5);
           display: flex;
           align-items: center;
           justify-content: center;
@@ -368,7 +372,10 @@ import { ToastService } from '../../core/services/toast.service';
           font-weight: 700;
         }
 
-        h3 { font-size: 1.25rem; }
+        h3 {
+          font-size: 1.25rem;
+          color: var(--color-deep-olive, #2E3D28);
+        }
       }
     }
 
@@ -390,37 +397,41 @@ import { ToastService } from '../../core/services/toast.service';
       align-items: flex-start;
       gap: 1rem;
       padding: 1.25rem;
-      border: 1px solid var(--color-border, #e8e2d8);
-      border-radius: var(--radius-sm, 8px);
+      border: 1px solid var(--color-border, rgba(46, 61, 40, 0.12));
+      border-radius: var(--radius-sm, 10px);
       cursor: pointer;
       transition: all 0.2s;
 
       &.selected {
-        border-color: var(--color-primary, #4e6b5d);
-        background: var(--color-primary-soft, rgba(78, 107, 93, 0.05));
+        border-color: var(--color-sage, #A5B387);
+        background: var(--color-sage-soft, rgba(165, 179, 135, 0.18));
       }
 
       input[type="radio"] {
         margin-top: 0.25rem;
-        accent-color: var(--color-primary, #4e6b5d);
+        accent-color: var(--color-deep-olive, #2E3D28);
       }
 
       .pm-info {
-        strong { font-size: 0.95rem; color: var(--color-charcoal, #1c211e); display: block; margin-bottom: 0.2rem; }
-        p { font-size: 0.8rem; color: var(--color-muted, #646d68); }
+        strong { font-size: 0.95rem; color: var(--color-deep-olive, #2E3D28); display: block; margin-bottom: 0.2rem; }
+        p { font-size: 0.8rem; color: var(--color-muted, #5C6B55); }
       }
     }
 
     /* Summary Card */
     .summary-card {
-      background: var(--color-white, #fff);
-      border: 1px solid var(--color-border, #e8e2d8);
-      border-radius: var(--radius-md, 14px);
+      background: var(--color-soft-white-pure, #FAF9F5);
+      border: 1px solid var(--color-border, rgba(46, 61, 40, 0.1));
+      border-radius: var(--radius-md, 16px);
       padding: 2rem;
       position: sticky;
       top: 90px;
 
-      h3 { margin-bottom: 1.5rem; font-size: 1.35rem; }
+      h3 {
+        margin-bottom: 1.5rem;
+        font-size: 1.35rem;
+        color: var(--color-deep-olive, #2E3D28);
+      }
     }
 
     .summary-items-list {
@@ -429,7 +440,7 @@ import { ToastService } from '../../core/services/toast.service';
       gap: 1rem;
       margin-bottom: 1.5rem;
       padding-bottom: 1.5rem;
-      border-bottom: 1px solid var(--color-border, #e8e2d8);
+      border-bottom: 1px solid var(--color-border, rgba(46, 61, 40, 0.1));
       max-height: 280px;
       overflow-y: auto;
     }
@@ -444,7 +455,7 @@ import { ToastService } from '../../core/services/toast.service';
         width: 54px;
         height: 54px;
         border-radius: var(--radius-sm, 8px);
-        background: var(--color-beige, #f4efe6);
+        background: var(--color-soft-white, #E8E7DF);
         flex-shrink: 0;
 
         .s-thumb {
@@ -458,16 +469,17 @@ import { ToastService } from '../../core/services/toast.service';
           position: absolute;
           top: -6px;
           right: -6px;
-          background: var(--color-primary, #4e6b5d);
-          color: var(--color-white, #fff);
+          background: var(--color-deep-olive, #2E3D28);
+          color: #FAF9F5;
           font-size: 0.65rem;
           font-weight: 700;
-          width: 18px;
-          height: 18px;
+          width: 20px;
+          height: 20px;
           border-radius: 50%;
           display: flex;
           align-items: center;
           justify-content: center;
+          border: 1px solid var(--color-sage, #A5B387);
         }
       }
 

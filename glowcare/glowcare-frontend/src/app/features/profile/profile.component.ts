@@ -14,11 +14,12 @@ import { User } from '../../core/models/user.model';
   imports: [CommonModule, RouterModule, FormsModule],
   template: `
     <div class="profile-page">
-      <section class="profile-hero">
-        <div class="container">
-          <span class="hero-sub">CLIENT PORTAL</span>
-          <h1>My Ritual Account</h1>
-          <p>Manage your delivery details, view past botanical orders, and track active dispatches.</p>
+      <section class="profile-hero architectural-grid">
+        <div class="glow-orb"></div>
+        <div class="container relative z-10">
+          <span class="hero-sub">[ CLIENT SANCTUARY · SECURE PORTAL ]</span>
+          <h1>My Botanical Account</h1>
+          <p>Manage your delivery rituals, view archival orders, and track active dispatches.</p>
         </div>
       </section>
 
@@ -77,7 +78,7 @@ import { User } from '../../core/models/user.model';
                 <div class="panel-card">
                   <div class="panel-header">
                     <h2>Order History</h2>
-                    <span class="order-count-badge">{{ orders().length }} Completed Orders</span>
+                    <span class="order-count-badge">{{ orders().length }} Archived Orders</span>
                   </div>
 
                   @if (isLoadingOrders()) {
@@ -88,7 +89,7 @@ import { User } from '../../core/models/user.model';
                         <div class="order-card">
                           <div class="order-top-bar">
                             <div>
-                              <span class="order-id-label">Order Reference:</span>
+                              <span class="order-id-label">Order Ref:</span>
                               <strong class="order-id">{{ order.orderNumber }}</strong>
                               <span class="order-date">• {{ order.createdAt | date:'mediumDate' }}</span>
                             </div>
@@ -114,7 +115,7 @@ import { User } from '../../core/models/user.model';
                               @if (order.trackingNumber) {
                                 <span>Tracking: <code>{{ order.trackingNumber }}</code></span>
                               } @else {
-                                <span>Standard Eco-Friendly Delivery</span>
+                                <span>Conscious Botanical Delivery</span>
                               }
                             </div>
                             <div class="order-total-sum">
@@ -234,122 +235,182 @@ import { User } from '../../core/models/user.model';
     </div>
   `,
   styles: [`
-    .profile-hero {
-      background: linear-gradient(180deg, var(--color-ivory, #faf7f2) 0%, var(--color-beige, #f4efe6) 100%);
-      padding: 3.5rem 0;
-      text-align: center;
-      border-bottom: 1px solid var(--color-border, #e8e2d8);
+    .profile-page {
+      background: var(--color-soft-white, #E8E7DF);
+      min-height: 85vh;
+    }
 
-      .hero-sub {
-        font-size: 0.775rem;
-        letter-spacing: 0.15em;
-        font-weight: 700;
-        color: var(--color-accent-gold, #c6a779);
-        display: block;
-        margin-bottom: 0.5rem;
+    .profile-hero {
+      position: relative;
+      background: #E8E7DF;
+      padding: 4.5rem 0 3.5rem 0;
+      text-align: center;
+      border-bottom: 1px solid rgba(165, 179, 135, 0.35);
+      overflow: hidden;
+
+      .glow-orb {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 500px;
+        height: 500px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(165, 179, 135, 0.22) 0%, rgba(232, 231, 223, 0) 70%);
+        pointer-events: none;
       }
 
-      h1 { margin-bottom: 0.75rem; }
-      p { max-width: 600px; margin: 0 auto; font-size: 1.05rem; }
+      .hero-sub {
+        font-size: 0.75rem;
+        letter-spacing: 0.16em;
+        font-weight: 700;
+        color: var(--color-deep-olive, #2E3D28);
+        display: inline-block;
+        padding: 0.35rem 0.9rem;
+        border-radius: 999px;
+        background: rgba(165, 179, 135, 0.25);
+        border: 1px solid var(--color-sage, #A5B387);
+        margin-bottom: 0.85rem;
+      }
+
+      h1 {
+        font-family: var(--font-serif, 'Cormorant Garamond', serif);
+        font-size: clamp(2.4rem, 4.5vw, 3.4rem);
+        font-weight: 500;
+        color: var(--color-deep-olive, #2E3D28);
+        margin-bottom: 0.75rem;
+      }
+
+      p {
+        max-width: 600px;
+        margin: 0 auto;
+        font-size: 1.05rem;
+        color: #4A5B44;
+      }
     }
 
     .profile-layout {
       display: grid;
-      grid-template-columns: 280px 1fr;
+      grid-template-columns: 290px 1fr;
       gap: 3rem;
       align-items: start;
     }
 
     .profile-sidebar {
-      background: var(--color-white, #fff);
-      border: 1px solid var(--color-border, #e8e2d8);
-      border-radius: var(--radius-md, 14px);
+      background: rgba(255, 255, 255, 0.75);
+      border: 1px solid rgba(165, 179, 135, 0.35);
+      border-radius: 24px;
       padding: 2rem 1.5rem;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 12px 32px rgba(46, 61, 40, 0.05);
 
       .user-card-header {
         text-align: center;
         padding-bottom: 1.5rem;
-        border-bottom: 1px solid var(--color-border-subtle, #f0ebe2);
+        border-bottom: 1px solid rgba(165, 179, 135, 0.25);
         margin-bottom: 1.5rem;
 
         .avatar-circle {
-          width: 68px;
-          height: 68px;
+          width: 72px;
+          height: 72px;
           border-radius: 50%;
-          background: var(--color-primary, #4e6b5d);
-          color: var(--color-white, #fff);
-          font-size: 1.75rem;
-          font-weight: 700;
+          background: var(--color-deep-olive, #2E3D28);
+          color: #FAF9F5;
+          font-family: var(--font-serif, 'Cormorant Garamond', serif);
+          font-size: 2rem;
+          font-weight: 600;
           display: flex;
           align-items: center;
           justify-content: center;
-          margin: 0 auto 0.75rem auto;
+          margin: 0 auto 0.85rem auto;
+          box-shadow: 0 8px 20px rgba(46, 61, 40, 0.2);
         }
 
-        h3 { font-size: 1.15rem; margin-bottom: 0.2rem; }
-        .user-email { font-size: 0.825rem; color: var(--color-muted, #646d68); display: block; margin-bottom: 0.5rem; }
+        h3 {
+          font-family: var(--font-serif, 'Cormorant Garamond', serif);
+          font-size: 1.35rem;
+          font-weight: 600;
+          color: var(--color-deep-olive, #2E3D28);
+          margin-bottom: 0.2rem;
+        }
+
+        .user-email {
+          font-size: 0.85rem;
+          color: #5B6B55;
+          display: block;
+          margin-bottom: 0.65rem;
+        }
 
         .role-pill {
           display: inline-block;
           font-size: 0.65rem;
           font-weight: 700;
-          padding: 0.2rem 0.6rem;
-          border-radius: var(--radius-full, 9999px);
-          background: var(--color-primary-soft, rgba(78, 107, 93, 0.1));
-          color: var(--color-primary, #4e6b5d);
+          letter-spacing: 0.08em;
+          padding: 0.25rem 0.7rem;
+          border-radius: 9999px;
+          background: rgba(165, 179, 135, 0.25);
+          color: var(--color-deep-olive, #2E3D28);
+          border: 1px solid var(--color-sage, #A5B387);
         }
       }
 
       .sidebar-menu {
         display: flex;
         flex-direction: column;
-        gap: 0.4rem;
+        gap: 0.45rem;
 
         .menu-btn {
           display: flex;
           align-items: center;
           gap: 0.75rem;
-          padding: 0.75rem 1rem;
-          border-radius: var(--radius-sm, 8px);
+          padding: 0.85rem 1.15rem;
+          border-radius: 14px;
           background: none;
           border: none;
           text-align: left;
-          font-size: 0.9rem;
+          font-size: 0.925rem;
           font-weight: 500;
-          color: var(--color-charcoal, #1c211e);
+          color: var(--color-deep-olive, #2E3D28);
           cursor: pointer;
-          transition: all 0.15s;
+          transition: all 0.2s ease;
 
           &:hover {
-            background: var(--color-beige, #f4efe6);
-            color: var(--color-primary, #4e6b5d);
+            background: rgba(165, 179, 135, 0.18);
+            color: var(--color-deep-olive, #2E3D28);
           }
 
           &.active {
-            background: var(--color-primary, #4e6b5d);
-            color: var(--color-white, #fff);
+            background: var(--color-deep-olive, #2E3D28);
+            color: #FAF9F5;
+            font-weight: 600;
           }
 
           &.admin-menu-btn {
-            color: var(--color-primary, #4e6b5d);
+            color: var(--color-deep-olive, #2E3D28);
             font-weight: 600;
           }
 
           &.logout-menu-btn {
-            color: var(--color-error, #c94a4a);
+            color: #a84242;
             margin-top: 0.5rem;
-            border-top: 1px solid var(--color-border-subtle, #f0ebe2);
+            border-top: 1px solid rgba(165, 179, 135, 0.25);
             padding-top: 1rem;
+
+            &:hover {
+              background: rgba(168, 66, 66, 0.08);
+            }
           }
         }
       }
     }
 
     .panel-card {
-      background: var(--color-white, #fff);
-      border: 1px solid var(--color-border, #e8e2d8);
-      border-radius: var(--radius-md, 14px);
+      background: rgba(255, 255, 255, 0.75);
+      border: 1px solid rgba(165, 179, 135, 0.35);
+      border-radius: 24px;
       padding: 2.5rem;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 12px 32px rgba(46, 61, 40, 0.05);
 
       .panel-header {
         display: flex;
@@ -357,10 +418,26 @@ import { User } from '../../core/models/user.model';
         align-items: center;
         margin-bottom: 2rem;
         padding-bottom: 1rem;
-        border-bottom: 1px solid var(--color-border-subtle, #f0ebe2);
+        border-bottom: 1px solid rgba(165, 179, 135, 0.25);
 
-        h2 { font-size: 1.5rem; }
-        .order-count-badge { font-size: 0.85rem; color: var(--color-muted, #646d68); }
+        h2 {
+          font-family: var(--font-serif, 'Cormorant Garamond', serif);
+          font-size: 1.85rem;
+          font-weight: 600;
+          color: var(--color-deep-olive, #2E3D28);
+        }
+
+        .order-count-badge {
+          font-size: 0.85rem;
+          color: #5B6B55;
+          font-weight: 500;
+        }
+      }
+
+      h3 {
+        font-family: var(--font-serif, 'Cormorant Garamond', serif);
+        font-size: 1.35rem;
+        color: var(--color-deep-olive, #2E3D28);
       }
     }
 
@@ -370,21 +447,28 @@ import { User } from '../../core/models/user.model';
       gap: 1.5rem;
 
       .order-card {
-        border: 1px solid var(--color-border, #e8e2d8);
-        border-radius: var(--radius-md, 14px);
+        background: rgba(255, 255, 255, 0.65);
+        border: 1px solid rgba(165, 179, 135, 0.35);
+        border-radius: 18px;
         padding: 1.5rem;
+        transition: all 0.2s ease;
+
+        &:hover {
+          border-color: var(--color-sage, #A5B387);
+          box-shadow: 0 6px 18px rgba(46, 61, 40, 0.06);
+        }
 
         .order-top-bar {
           display: flex;
           justify-content: space-between;
           align-items: center;
           padding-bottom: 1rem;
-          border-bottom: 1px solid var(--color-border-subtle, #f0ebe2);
+          border-bottom: 1px solid rgba(165, 179, 135, 0.2);
           margin-bottom: 1.25rem;
 
-          .order-id-label { font-size: 0.8rem; color: var(--color-muted, #646d68); margin-right: 0.35rem; }
-          .order-id { font-size: 0.95rem; color: var(--color-charcoal, #1c211e); }
-          .order-date { font-size: 0.8rem; color: var(--color-muted, #646d68); margin-left: 0.5rem; }
+          .order-id-label { font-size: 0.8rem; color: #5B6B55; margin-right: 0.35rem; }
+          .order-id { font-size: 0.95rem; color: var(--color-deep-olive, #2E3D28); }
+          .order-date { font-size: 0.8rem; color: #5B6B55; margin-left: 0.5rem; }
         }
 
         .order-items-grid {
@@ -399,16 +483,17 @@ import { User } from '../../core/models/user.model';
             gap: 0.75rem;
 
             .o-thumb {
-              width: 48px;
-              height: 48px;
-              border-radius: var(--radius-xs, 4px);
+              width: 52px;
+              height: 52px;
+              border-radius: 10px;
               object-fit: cover;
-              background: var(--color-beige, #f4efe6);
+              background: #FAF9F5;
+              border: 1px solid rgba(165, 179, 135, 0.25);
             }
 
             .o-meta {
-              h4 { font-family: var(--font-sans); font-size: 0.85rem; font-weight: 600; line-height: 1.2; }
-              span { font-size: 0.75rem; color: var(--color-muted, #646d68); }
+              h4 { font-size: 0.9rem; font-weight: 600; color: var(--color-deep-olive, #2E3D28); margin-bottom: 0.15rem; }
+              span { font-size: 0.78rem; color: #5B6B55; }
             }
           }
         }
@@ -418,20 +503,66 @@ import { User } from '../../core/models/user.model';
           justify-content: space-between;
           align-items: center;
           padding-top: 1rem;
-          border-top: 1px solid var(--color-border-subtle, #f0ebe2);
+          border-top: 1px solid rgba(165, 179, 135, 0.2);
           font-size: 0.85rem;
 
           code {
-            background: var(--color-beige, #f4efe6);
-            padding: 0.2rem 0.4rem;
-            border-radius: var(--radius-xs, 4px);
+            background: rgba(165, 179, 135, 0.2);
+            color: var(--color-deep-olive, #2E3D28);
+            padding: 0.25rem 0.5rem;
+            border-radius: 6px;
+            font-size: 0.825rem;
           }
 
           .order-total-sum {
-            font-size: 1.1rem;
-            strong { color: var(--color-primary, #4e6b5d); margin-left: 0.35rem; }
+            font-size: 1.15rem;
+            color: #4A5B44;
+            strong {
+              font-family: var(--font-serif, 'Cormorant Garamond', serif);
+              color: var(--color-deep-olive, #2E3D28);
+              font-size: 1.3rem;
+              margin-left: 0.35rem;
+            }
           }
         }
+      }
+    }
+
+    .form-group {
+      margin-bottom: 1.25rem;
+    }
+
+    .form-label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--color-deep-olive, #2E3D28);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 0.85rem 1.15rem;
+      border-radius: 14px;
+      border: 1px solid rgba(165, 179, 135, 0.4);
+      background: rgba(255, 255, 255, 0.85);
+      font-size: 0.95rem;
+      color: var(--color-deep-olive, #2E3D28);
+      transition: all 0.2s ease;
+
+      &:focus {
+        outline: none;
+        border-color: var(--color-deep-olive, #2E3D28);
+        box-shadow: 0 0 0 3px rgba(165, 179, 135, 0.25);
+        background: #fff;
+      }
+
+      &:disabled {
+        background: rgba(232, 231, 223, 0.5);
+        color: #7A8B74;
+        cursor: not-allowed;
       }
     }
 
@@ -444,7 +575,7 @@ import { User } from '../../core/models/user.model';
     .empty-orders {
       text-align: center;
       padding: 3rem 1.5rem;
-      p { margin-bottom: 1.25rem; }
+      p { margin-bottom: 1.25rem; color: #4A5B44; }
     }
 
     @media (max-width: 992px) {

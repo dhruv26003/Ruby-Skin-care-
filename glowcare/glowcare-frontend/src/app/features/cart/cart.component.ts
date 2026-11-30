@@ -213,44 +213,50 @@ import { CartService } from '../../core/services/cart.service';
   `,
   styles: [`
     .cart-hero {
-      background: linear-gradient(180deg, var(--color-ivory, #faf7f2) 0%, var(--color-beige, #f4efe6) 100%);
-      padding: 3rem 0;
+      background: var(--color-soft-white, #E8E7DF);
+      padding: 3.5rem 0;
       text-align: center;
-      border-bottom: 1px solid var(--color-border, #e8e2d8);
+      border-bottom: 1px solid var(--color-border, rgba(46, 61, 40, 0.1));
 
       .cart-sub {
-        font-size: 0.775rem;
-        letter-spacing: 0.15em;
+        font-size: 0.75rem;
+        letter-spacing: 0.2em;
         font-weight: 700;
-        color: var(--color-accent-gold, #c6a779);
+        color: var(--color-sage-dark, #7D8E60);
         display: block;
         margin-bottom: 0.5rem;
+      }
+
+      h1 {
+        color: var(--color-deep-olive, #2E3D28);
       }
     }
 
     .shipping-threshold-banner {
-      background: var(--color-white, #fff);
-      border: 1px solid var(--color-border, #e8e2d8);
-      border-radius: var(--radius-md, 14px);
+      background: var(--color-soft-white-pure, #FAF9F5);
+      border: 1px solid var(--color-border, rgba(46, 61, 40, 0.1));
+      border-radius: var(--radius-md, 16px);
       padding: 1.25rem 1.75rem;
       margin-bottom: 2.5rem;
       font-size: 0.9rem;
       text-align: center;
+      color: var(--color-deep-olive, #2E3D28);
 
       .threshold-success {
-        color: var(--color-success, #3c7d5c);
+        color: var(--color-sage-dark, #7D8E60);
+        font-weight: 600;
       }
 
       .threshold-bar-track {
         height: 6px;
-        background: var(--color-beige, #f4efe6);
+        background: var(--color-soft-white, #E8E7DF);
         border-radius: var(--radius-full, 9999px);
         margin-top: 0.75rem;
         overflow: hidden;
 
         .threshold-bar-fill {
           height: 100%;
-          background: var(--color-primary, #4e6b5d);
+          background: var(--color-sage, #A5B387);
           border-radius: var(--radius-full, 9999px);
           transition: width 0.4s ease;
         }
@@ -266,21 +272,21 @@ import { CartService } from '../../core/services/cart.service';
 
     /* Items Table */
     .cart-items-panel {
-      background: var(--color-white, #fff);
-      border: 1px solid var(--color-border, #e8e2d8);
-      border-radius: var(--radius-md, 14px);
+      background: var(--color-soft-white-pure, #FAF9F5);
+      border: 1px solid var(--color-border, rgba(46, 61, 40, 0.1));
+      border-radius: var(--radius-md, 16px);
       padding: 2rem;
 
       .table-header {
         display: grid;
         grid-template-columns: 1fr 140px 100px;
         padding-bottom: 1rem;
-        border-bottom: 1px solid var(--color-border, #e8e2d8);
-        font-size: 0.775rem;
+        border-bottom: 1px solid var(--color-border, rgba(46, 61, 40, 0.1));
+        font-size: 0.75rem;
         font-weight: 700;
-        letter-spacing: 0.08em;
+        letter-spacing: 0.1em;
         text-transform: uppercase;
-        color: var(--color-muted, #646d68);
+        color: var(--color-muted, #5C6B55);
       }
     }
 
@@ -294,7 +300,7 @@ import { CartService } from '../../core/services/cart.service';
       grid-template-columns: 1fr 140px 100px;
       align-items: center;
       padding: 1.75rem 0;
-      border-bottom: 1px solid var(--color-border-subtle, #f0ebe2);
+      border-bottom: 1px solid var(--color-border-subtle, rgba(165, 179, 135, 0.25));
 
       &:last-child {
         border-bottom: none;
@@ -309,10 +315,10 @@ import { CartService } from '../../core/services/cart.service';
       .item-img-link {
         width: 80px;
         height: 80px;
-        border-radius: var(--radius-sm, 8px);
+        border-radius: var(--radius-sm, 10px);
         overflow: hidden;
         flex-shrink: 0;
-        background: var(--color-beige, #f4efe6);
+        background: var(--color-soft-white, #E8E7DF);
 
         .item-thumb {
           width: 100%;
@@ -327,10 +333,11 @@ import { CartService } from '../../core/services/cart.service';
         gap: 0.2rem;
 
         .item-cat {
-          font-size: 0.75rem;
-          color: var(--color-accent-gold, #c6a779);
+          font-size: 0.72rem;
+          color: var(--color-sage-dark, #7D8E60);
+          letter-spacing: 0.1em;
           text-transform: uppercase;
-          font-weight: 600;
+          font-weight: 700;
         }
 
         .item-name {
@@ -339,22 +346,22 @@ import { CartService } from '../../core/services/cart.service';
           line-height: 1.3;
 
           a {
-            color: var(--color-charcoal, #1c211e);
-            &:hover { color: var(--color-primary, #4e6b5d); }
+            color: var(--color-deep-olive, #2E3D28);
+            &:hover { color: var(--color-sage-dark, #7D8E60); }
           }
         }
 
         .item-size {
           font-size: 0.75rem;
-          color: var(--color-muted, #646d68);
+          color: var(--color-muted, #5C6B55);
         }
 
         .item-unit-price {
           font-size: 0.85rem;
           font-weight: 600;
 
-          .sale-unit { color: #a84242; margin-right: 0.35rem; }
-          .orig-unit { color: var(--color-muted-light, #949c97); text-decoration: line-through; }
+          .sale-unit { color: #923434; margin-right: 0.35rem; }
+          .orig-unit { color: var(--color-muted-light, #8A9784); text-decoration: line-through; }
         }
       }
     }
@@ -461,13 +468,13 @@ import { CartService } from '../../core/services/cart.service';
           text-transform: uppercase;
           outline: none;
 
-          &:focus { border-color: var(--color-primary, #4e6b5d); }
+          &:focus { border-color: var(--color-deep-olive, #2E3D28); }
         }
       }
 
       .coupon-hint {
         font-size: 0.75rem;
-        color: var(--color-muted, #646d68);
+        color: #5B6B55;
         display: block;
         margin-top: 0.35rem;
       }
@@ -476,11 +483,12 @@ import { CartService } from '../../core/services/cart.service';
         display: flex;
         align-items: center;
         justify-content: space-between;
-        background: var(--color-primary-soft, rgba(78, 107, 93, 0.1));
+        background: rgba(165, 179, 135, 0.22);
+        border: 1px solid var(--color-sage, #A5B387);
         padding: 0.5rem 0.85rem;
         border-radius: var(--radius-sm, 8px);
         font-size: 0.825rem;
-        color: var(--color-primary, #4e6b5d);
+        color: var(--color-deep-olive, #2E3D28);
 
         .remove-coupon-btn {
           background: none;

@@ -286,38 +286,46 @@ import { RouterModule } from '@angular/router';
   `,
   styles: [`
     .guide-hero {
-      background: linear-gradient(180deg, var(--color-ivory, #faf7f2) 0%, var(--color-beige, #f4efe6) 100%);
+      background: var(--color-soft-white, #E8E7DF);
       padding: 3.5rem 0;
       text-align: center;
-      border-bottom: 1px solid var(--color-border, #e8e2d8);
+      border-bottom: 1px solid var(--color-border, rgba(46, 61, 40, 0.1));
 
       .hero-sub {
-        font-size: 0.775rem;
-        letter-spacing: 0.15em;
+        font-size: 0.75rem;
+        letter-spacing: 0.2em;
         font-weight: 700;
-        color: var(--color-accent-gold, #c6a779);
+        color: var(--color-sage-dark, #7D8E60);
         display: block;
         margin-bottom: 0.5rem;
       }
 
-      h1 { margin-bottom: 0.75rem; }
-      p { max-width: 650px; margin: 0 auto; font-size: 1.05rem; }
+      h1 {
+        margin-bottom: 0.75rem;
+        color: var(--color-deep-olive, #2E3D28);
+      }
+      p {
+        max-width: 650px;
+        margin: 0 auto;
+        font-size: 1.05rem;
+        color: var(--color-muted, #5C6B55);
+      }
     }
 
     .medical-disclaimer-box {
       display: flex;
       align-items: center;
       gap: 1.25rem;
-      background: #fbf7ec;
-      border: 1px solid #ebd8a5;
-      border-radius: var(--radius-md, 14px);
+      background: var(--color-soft-white, #E8E7DF);
+      border: 1px solid var(--color-sage-border, rgba(165, 179, 135, 0.45));
+      border-radius: var(--radius-md, 16px);
       padding: 1.5rem 2rem;
       margin-bottom: 3.5rem;
       font-size: 0.875rem;
-      color: #7a5d1b;
+      color: var(--color-deep-olive, #2E3D28);
 
       .disc-icon { font-size: 2rem; }
-      strong { display: block; margin-bottom: 0.25rem; color: #5a420e; }
+      strong { display: block; margin-bottom: 0.25rem; color: var(--color-deep-olive, #2E3D28); }
     }
 
     .guide-section {
@@ -331,39 +339,41 @@ import { RouterModule } from '@angular/router';
     }
 
     .routine-card {
-      background: var(--color-white, #fff);
-      border: 1px solid var(--color-border, #e8e2d8);
-      border-radius: var(--radius-xl, 30px);
+      background: var(--color-soft-white-pure, #FAF9F5);
+      border: 1px solid var(--color-border, rgba(46, 61, 40, 0.1));
+      border-radius: var(--radius-xl, 36px);
       padding: 2.5rem;
       display: flex;
       flex-direction: column;
+      box-shadow: 0 10px 30px rgba(46, 61, 40, 0.04);
 
       .routine-badge {
         font-size: 0.85rem;
         font-weight: 700;
         text-transform: uppercase;
         letter-spacing: 0.08em;
-        padding: 0.4rem 1rem;
+        padding: 0.45rem 1.15rem;
         border-radius: var(--radius-full, 9999px);
-        margin-bottom: 1rem;
+        margin-bottom: 1.25rem;
         display: inline-block;
         align-self: flex-start;
       }
 
       &.morning .routine-badge {
-        background: #fef5e7;
-        color: #b57a1e;
+        background: var(--color-sage-soft, rgba(165, 179, 135, 0.2));
+        color: var(--color-deep-olive, #2E3D28);
+        border: 1px solid var(--color-sage-border, rgba(165, 179, 135, 0.45));
       }
 
       &.evening .routine-badge {
-        background: #eaf1f8;
-        color: #2b5580;
+        background: var(--color-deep-olive, #2E3D28);
+        color: var(--color-soft-white-pure, #FAF9F5);
       }
 
       .routine-intro {
         font-size: 0.95rem;
         margin-bottom: 2rem;
-        color: var(--color-charcoal, #1c211e);
+        color: var(--color-muted, #5C6B55);
       }
 
       .routine-cta {
@@ -388,9 +398,9 @@ import { RouterModule } from '@angular/router';
         width: 32px;
         height: 32px;
         border-radius: 50%;
-        background: var(--color-beige, #f4efe6);
-        border: 1px solid var(--color-border, #e8e2d8);
-        color: var(--color-charcoal, #1c211e);
+        background: var(--color-soft-white, #E8E7DF);
+        border: 1px solid var(--color-border, rgba(46, 61, 40, 0.1));
+        color: var(--color-deep-olive, #2E3D28);
         font-size: 0.875rem;
         font-weight: 700;
         display: flex;
@@ -400,13 +410,13 @@ import { RouterModule } from '@angular/router';
       }
 
       &.key-step .step-num {
-        background: var(--color-primary, #4e6b5d);
-        color: var(--color-white, #fff);
+        background: var(--color-deep-olive, #2E3D28);
+        color: var(--color-soft-white-pure, #FAF9F5);
       }
 
       .step-desc {
-        strong { font-size: 0.95rem; color: var(--color-charcoal, #1c211e); display: block; margin-bottom: 0.2rem; }
-        p { font-size: 0.85rem; color: var(--color-muted, #646d68); margin: 0; }
+        strong { font-size: 0.95rem; color: var(--color-deep-olive, #2E3D28); display: block; margin-bottom: 0.2rem; }
+        p { font-size: 0.85rem; color: var(--color-muted, #5C6B55); margin: 0; }
       }
     }
 
@@ -418,12 +428,19 @@ import { RouterModule } from '@angular/router';
     }
 
     .ingredient-card {
-      background: var(--color-white, #fff);
-      border: 1px solid var(--color-border, #e8e2d8);
-      border-radius: var(--radius-md, 14px);
+      background: var(--color-soft-white-pure, #FAF9F5);
+      border: 1px solid var(--color-border, rgba(46, 61, 40, 0.1));
+      border-radius: var(--radius-md, 16px);
       padding: 1.75rem;
       display: flex;
       flex-direction: column;
+      transition: all 0.3s ease;
+
+      &:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 12px 30px rgba(46, 61, 40, 0.08);
+        border-color: var(--color-sage, #A5B387);
+      }
 
       .ing-header {
         display: flex;
@@ -434,9 +451,9 @@ import { RouterModule } from '@angular/router';
         .ing-symbol {
           width: 44px;
           height: 44px;
-          border-radius: var(--radius-sm, 8px);
-          background: var(--color-beige, #f4efe6);
-          color: var(--color-primary, #4e6b5d);
+          border-radius: var(--radius-sm, 10px);
+          background: var(--color-soft-white, #E8E7DF);
+          color: var(--color-deep-olive, #2E3D28);
           font-weight: 700;
           font-size: 0.85rem;
           display: flex;
@@ -444,8 +461,20 @@ import { RouterModule } from '@angular/router';
           justify-content: center;
         }
 
-        h4 { font-family: var(--font-sans); font-size: 1rem; font-weight: 700; margin-bottom: 0.15rem; }
-        .ing-role { font-size: 0.75rem; color: var(--color-accent-gold, #c6a779); font-weight: 600; text-transform: uppercase; }
+        h4 {
+          font-family: var(--font-sans);
+          font-size: 1rem;
+          font-weight: 700;
+          margin-bottom: 0.15rem;
+          color: var(--color-deep-olive, #2E3D28);
+        }
+        .ing-role {
+          font-size: 0.72rem;
+          color: var(--color-sage-dark, #7D8E60);
+          font-weight: 700;
+          letter-spacing: 0.1em;
+          text-transform: uppercase;
+        }
       }
 
       p { font-size: 0.875rem; line-height: 1.6; margin-bottom: 1.25rem; flex: 1; }

@@ -133,18 +133,21 @@ import { Order } from '../../core/models/order.model';
   `,
   styles: [`
     .confirmation-page {
-      background-color: var(--color-ivory, #faf7f2);
-      min-height: 80vh;
+      background: var(--color-soft-white, #E8E7DF);
+      min-height: 85vh;
+      position: relative;
+      padding: 3rem 0 5rem 0;
     }
 
     .confirmation-card {
-      background: var(--color-white, #fff);
-      border: 1px solid var(--color-border, #e8e2d8);
-      border-radius: var(--radius-xl, 30px);
-      padding: clamp(2rem, 5vw, 4rem);
+      background: rgba(255, 255, 255, 0.8);
+      border: 1px solid rgba(165, 179, 135, 0.4);
+      border-radius: 28px;
+      padding: clamp(2.25rem, 5vw, 4rem);
       max-width: 900px;
       margin: 0 auto;
-      box-shadow: 0 15px 40px rgba(28, 33, 30, 0.06);
+      box-shadow: 0 20px 48px rgba(46, 61, 40, 0.08);
+      backdrop-filter: blur(14px);
     }
 
     .success-banner {
@@ -152,38 +155,60 @@ import { Order } from '../../core/models/order.model';
       margin-bottom: 2.5rem;
 
       .check-circle {
-        width: 64px;
-        height: 64px;
+        width: 68px;
+        height: 68px;
         border-radius: 50%;
-        background-color: var(--color-primary-soft, rgba(78, 107, 93, 0.1));
-        color: var(--color-primary, #4e6b5d);
+        background-color: var(--color-deep-olive, #2E3D28);
+        color: #FAF9F5;
         font-size: 2rem;
         display: flex;
         align-items: center;
         justify-content: center;
         margin: 0 auto 1.25rem auto;
+        box-shadow: 0 10px 24px rgba(46, 61, 40, 0.25);
       }
 
       .conf-sub {
-        font-size: 0.8rem;
+        font-size: 0.75rem;
         font-weight: 700;
-        letter-spacing: 0.15em;
-        color: var(--color-accent-gold, #c6a779);
-        display: block;
-        margin-bottom: 0.4rem;
+        letter-spacing: 0.16em;
+        color: var(--color-deep-olive, #2E3D28);
+        display: inline-block;
+        padding: 0.35rem 0.9rem;
+        border-radius: 999px;
+        background: rgba(165, 179, 135, 0.25);
+        border: 1px solid var(--color-sage, #A5B387);
+        margin-bottom: 0.75rem;
       }
 
-      h1 { margin-bottom: 0.75rem; font-size: clamp(1.8rem, 3.5vw, 2.5rem); }
-      .order-subtext { max-width: 580px; margin: 0 auto 1.5rem auto; font-size: 1rem; }
+      h1 {
+        font-family: var(--font-serif, 'Cormorant Garamond', serif);
+        margin-bottom: 0.75rem;
+        font-size: clamp(2rem, 4vw, 2.8rem);
+        color: var(--color-deep-olive, #2E3D28);
+        font-weight: 500;
+      }
+      .order-subtext {
+        max-width: 580px;
+        margin: 0 auto 1.5rem auto;
+        font-size: 1.05rem;
+        color: #4A5B44;
+        line-height: 1.6;
+      }
 
       .order-number-badge {
         display: inline-block;
-        padding: 0.6rem 1.5rem;
-        background: var(--color-beige, #f4efe6);
-        border: 1px dashed var(--color-border, #e8e2d8);
-        border-radius: var(--radius-full, 9999px);
+        padding: 0.6rem 1.6rem;
+        background: rgba(165, 179, 135, 0.15);
+        border: 1px dashed var(--color-sage, #A5B387);
+        border-radius: 9999px;
         font-size: 0.95rem;
-        color: var(--color-charcoal, #1c211e);
+        color: var(--color-deep-olive, #2E3D28);
+
+        strong {
+          font-weight: 700;
+          color: var(--color-deep-olive, #2E3D28);
+        }
       }
     }
 
@@ -191,8 +216,9 @@ import { Order } from '../../core/models/order.model';
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 1.5rem;
-      background: var(--color-beige, #f4efe6);
-      border-radius: var(--radius-md, 14px);
+      background: rgba(165, 179, 135, 0.15);
+      border: 1px solid rgba(165, 179, 135, 0.3);
+      border-radius: 18px;
       padding: 1.5rem;
       margin-bottom: 3rem;
 
@@ -202,9 +228,9 @@ import { Order } from '../../core/models/order.model';
         gap: 0.85rem;
 
         .est-icon { font-size: 1.6rem; }
-        strong { font-size: 0.875rem; color: var(--color-charcoal, #1c211e); display: block; }
-        p { font-size: 0.8rem; margin: 0; }
-        .text-success { color: var(--color-success, #3c7d5c); font-weight: 600; }
+        strong { font-size: 0.9rem; color: var(--color-deep-olive, #2E3D28); display: block; }
+        p { font-size: 0.85rem; margin: 0; color: #4A5B44; }
+        .text-success { color: var(--color-deep-olive, #2E3D28); font-weight: 700; }
       }
     }
 
@@ -214,7 +240,13 @@ import { Order } from '../../core/models/order.model';
       gap: 3rem;
       margin-bottom: 3rem;
 
-      h3 { font-size: 1.2rem; margin-bottom: 1.25rem; }
+      h3 {
+        font-family: var(--font-serif, 'Cormorant Garamond', serif);
+        font-size: 1.45rem;
+        font-weight: 600;
+        color: var(--color-deep-olive, #2E3D28);
+        margin-bottom: 1.25rem;
+      }
     }
 
     .items-list {
@@ -227,56 +259,73 @@ import { Order } from '../../core/models/order.model';
         align-items: center;
         gap: 1rem;
         padding-bottom: 1rem;
-        border-bottom: 1px solid var(--color-border-subtle, #f0ebe2);
+        border-bottom: 1px solid rgba(165, 179, 135, 0.25);
 
         .item-img {
-          width: 60px;
-          height: 60px;
-          border-radius: var(--radius-sm, 8px);
+          width: 64px;
+          height: 64px;
+          border-radius: 12px;
           object-fit: cover;
-          background: var(--color-beige, #f4efe6);
+          background: #FAF9F5;
+          border: 1px solid rgba(165, 179, 135, 0.3);
         }
 
         .item-details {
           flex: 1;
-          h4 { font-family: var(--font-sans); font-size: 0.9rem; font-weight: 600; margin-bottom: 0.2rem; }
-          .item-size { font-size: 0.775rem; color: var(--color-muted, #646d68); }
+          h4 {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--color-deep-olive, #2E3D28);
+            margin-bottom: 0.2rem;
+          }
+          .item-size { font-size: 0.8rem; color: #5B6B55; }
         }
 
-        .item-price { font-weight: 700; font-size: 0.95rem; }
+        .item-price {
+          font-family: var(--font-serif, 'Cormorant Garamond', serif);
+          font-weight: 700;
+          font-size: 1.15rem;
+          color: var(--color-deep-olive, #2E3D28);
+        }
       }
     }
 
     .address-box, .pricing-box {
-      background: var(--color-ivory, #faf7f2);
-      border: 1px solid var(--color-border, #e8e2d8);
-      border-radius: var(--radius-sm, 8px);
-      padding: 1.25rem;
-      font-size: 0.875rem;
+      background: rgba(255, 255, 255, 0.65);
+      border: 1px solid rgba(165, 179, 135, 0.3);
+      border-radius: 16px;
+      padding: 1.35rem;
+      font-size: 0.9rem;
 
-      p { margin: 0; line-height: 1.5; color: var(--color-charcoal, #1c211e); }
+      strong {
+        color: var(--color-deep-olive, #2E3D28);
+        font-size: 0.95rem;
+      }
+
+      p { margin: 0; line-height: 1.5; color: #4A5B44; }
       .mt-2 { margin-top: 0.5rem; }
     }
 
     .pricing-box {
       display: flex;
       flex-direction: column;
-      gap: 0.6rem;
+      gap: 0.65rem;
 
       .p-line {
         display: flex;
         justify-content: space-between;
-        color: var(--color-muted, #646d68);
+        color: #4A5B44;
 
-        &.discount { color: #a84242; }
-        .text-success { color: var(--color-success, #3c7d5c); }
+        &.discount { color: #a84242; font-weight: 600; }
+        .text-success { color: var(--color-deep-olive, #2E3D28); font-weight: 700; }
 
         &.grand-total {
-          border-top: 1px solid var(--color-border, #e8e2d8);
-          padding-top: 0.75rem;
-          font-size: 1.15rem;
+          border-top: 1px solid rgba(165, 179, 135, 0.35);
+          padding-top: 0.85rem;
+          font-family: var(--font-serif, 'Cormorant Garamond', serif);
+          font-size: 1.3rem;
           font-weight: 700;
-          color: var(--color-charcoal, #1c211e);
+          color: var(--color-deep-olive, #2E3D28);
         }
       }
     }
@@ -286,7 +335,7 @@ import { Order } from '../../core/models/order.model';
       justify-content: center;
       gap: 1.25rem;
       padding-top: 2rem;
-      border-top: 1px solid var(--color-border, #e8e2d8);
+      border-top: 1px solid rgba(165, 179, 135, 0.25);
       flex-wrap: wrap;
     }
 

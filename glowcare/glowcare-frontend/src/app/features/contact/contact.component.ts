@@ -146,22 +146,30 @@ import { ToastService } from '../../core/services/toast.service';
   `,
   styles: [`
     .contact-hero {
-      background: linear-gradient(180deg, var(--color-ivory, #faf7f2) 0%, var(--color-beige, #f4efe6) 100%);
+      background: var(--color-soft-white, #E8E7DF);
       padding: 3.5rem 0;
       text-align: center;
-      border-bottom: 1px solid var(--color-border, #e8e2d8);
+      border-bottom: 1px solid var(--color-border, rgba(46, 61, 40, 0.1));
 
       .hero-sub {
-        font-size: 0.775rem;
-        letter-spacing: 0.15em;
+        font-size: 0.75rem;
+        letter-spacing: 0.2em;
         font-weight: 700;
-        color: var(--color-accent-gold, #c6a779);
+        color: var(--color-sage-dark, #7D8E60);
         display: block;
         margin-bottom: 0.5rem;
       }
 
-      h1 { margin-bottom: 0.75rem; }
-      p { max-width: 600px; margin: 0 auto; font-size: 1.05rem; }
+      h1 {
+        margin-bottom: 0.75rem;
+        color: var(--color-deep-olive, #2E3D28);
+      }
+      p {
+        max-width: 600px;
+        margin: 0 auto;
+        font-size: 1.05rem;
+        color: var(--color-muted, #5C6B55);
+      }
     }
 
     .contact-grid {
@@ -172,13 +180,21 @@ import { ToastService } from '../../core/services/toast.service';
     }
 
     .contact-form-card, .info-card {
-      background: var(--color-white, #fff);
-      border: 1px solid var(--color-border, #e8e2d8);
-      border-radius: var(--radius-md, 14px);
+      background: var(--color-soft-white-pure, #FAF9F5);
+      border: 1px solid var(--color-border, rgba(46, 61, 40, 0.1));
+      border-radius: var(--radius-md, 16px);
       padding: 2.5rem;
 
-      h3 { margin-bottom: 0.5rem; font-size: 1.35rem; }
-      .form-desc { font-size: 0.9rem; margin-bottom: 2rem; }
+      h3 {
+        margin-bottom: 0.5rem;
+        font-size: 1.35rem;
+        color: var(--color-deep-olive, #2E3D28);
+      }
+      .form-desc {
+        font-size: 0.9rem;
+        margin-bottom: 2rem;
+        color: var(--color-muted, #5C6B55);
+      }
     }
 
     .info-items {
@@ -193,37 +209,44 @@ import { ToastService } from '../../core/services/toast.service';
         align-items: flex-start;
 
         .info-icon { font-size: 1.4rem; }
-        strong { font-size: 0.9rem; color: var(--color-charcoal, #1c211e); display: block; margin-bottom: 0.2rem; }
-        p { font-size: 0.85rem; color: var(--color-muted, #646d68); margin: 0; line-height: 1.5; }
+        strong { font-size: 0.9rem; color: var(--color-deep-olive, #2E3D28); display: block; margin-bottom: 0.2rem; }
+        p { font-size: 0.85rem; color: var(--color-muted, #5C6B55); margin: 0; line-height: 1.5; }
       }
     }
 
     .faq-box {
-      background: var(--color-beige, #f4efe6);
-      border: 1px solid var(--color-border, #e8e2d8);
-      border-radius: var(--radius-md, 14px);
+      background: var(--color-soft-white, #E8E7DF);
+      border: 1px solid var(--color-border, rgba(46, 61, 40, 0.1));
+      border-radius: var(--radius-md, 16px);
       padding: 1.75rem;
 
-      h4 { font-family: var(--font-sans); font-size: 1rem; font-weight: 700; margin-bottom: 1rem; }
+      h4 {
+        font-family: var(--font-sans);
+        font-size: 1rem;
+        font-weight: 700;
+        margin-bottom: 1rem;
+        color: var(--color-deep-olive, #2E3D28);
+      }
 
       .faq-item {
         margin-bottom: 0.75rem;
-        border-bottom: 1px solid var(--color-border, #e8e2d8);
+        border-bottom: 1px solid var(--color-border, rgba(46, 61, 40, 0.1));
         padding-bottom: 0.75rem;
 
         &:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
 
         summary {
-          font-size: 0.85rem;
+          font-size: 0.875rem;
           font-weight: 600;
-          color: var(--color-charcoal, #1c211e);
+          color: var(--color-deep-olive, #2E3D28);
           cursor: pointer;
         }
 
         p {
-          font-size: 0.825rem;
-          line-height: 1.6;
           margin-top: 0.5rem;
+          font-size: 0.85rem;
+          color: var(--color-muted, #5C6B55);
+          line-height: 1.6;
         }
       }
     }

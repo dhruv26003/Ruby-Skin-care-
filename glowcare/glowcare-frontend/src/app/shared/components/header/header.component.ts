@@ -191,31 +191,33 @@ import { WishlistService } from '../../../core/services/wishlist.service';
   `,
   styles: [`
     .announcement-bar {
-      background-color: var(--color-primary-dark, #2f4339);
-      color: var(--color-ivory, #faf7f2);
+      background-color: var(--color-deep-olive, #2E3D28);
+      color: var(--color-soft-white, #E8E7DF);
       font-size: 0.775rem;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.06em;
       text-align: center;
-      padding: 0.5rem 1rem;
+      padding: 0.55rem 1rem;
       font-weight: 400;
 
       strong {
-        color: var(--color-accent-gold-light, #dfcbb0);
+        color: var(--color-sage, #A5B387);
         font-weight: 600;
       }
     }
 
     .main-header {
-      background-color: rgba(250, 247, 242, 0.95);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--color-border, #e8e2d8);
+      background-color: rgba(232, 231, 223, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--color-border, rgba(46, 61, 40, 0.1));
       position: sticky;
       top: 0;
       z-index: 1000;
       transition: all 0.25s ease;
 
       &.scrolled {
-        box-shadow: 0 4px 20px rgba(28, 33, 30, 0.06);
+        background-color: rgba(232, 231, 223, 0.98);
+        box-shadow: 0 4px 20px rgba(46, 61, 40, 0.08);
       }
     }
 
@@ -223,7 +225,7 @@ import { WishlistService } from '../../../core/services/wishlist.service';
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 72px;
+      height: 74px;
       gap: 1.5rem;
     }
 
@@ -234,28 +236,29 @@ import { WishlistService } from '../../../core/services/wishlist.service';
       text-decoration: none;
 
       .logo-leaf {
-        color: var(--color-primary, #4e6b5d);
+        color: var(--color-sage-dark, #7D8E60);
         display: flex;
       }
 
       .logo-text {
         font-family: var(--font-serif, Georgia, serif);
-        font-size: 1.45rem;
-        letter-spacing: 0.12em;
+        font-size: 1.5rem;
+        letter-spacing: 0.16em;
         font-weight: 600;
-        color: var(--color-charcoal, #1c211e);
+        color: var(--color-deep-olive, #2E3D28);
       }
     }
 
     .desktop-nav {
       display: flex;
       align-items: center;
-      gap: 1.75rem;
+      gap: 1.85rem;
 
       .nav-link {
         font-size: 0.9rem;
         font-weight: 500;
-        color: var(--color-charcoal, #1c211e);
+        letter-spacing: 0.02em;
+        color: var(--color-deep-olive, #2E3D28);
         position: relative;
         padding: 0.4rem 0;
 
@@ -266,7 +269,7 @@ import { WishlistService } from '../../../core/services/wishlist.service';
           left: 0;
           width: 0;
           height: 2px;
-          background-color: var(--color-primary, #4e6b5d);
+          background-color: var(--color-sage-dark, #7D8E60);
           transition: width 0.2s ease;
         }
 
@@ -275,21 +278,24 @@ import { WishlistService } from '../../../core/services/wishlist.service';
         }
 
         &.active {
-          color: var(--color-primary, #4e6b5d);
+          color: var(--color-deep-olive-dark, #1A2417);
+          font-weight: 600;
         }
       }
 
       .admin-pill {
-        background-color: var(--color-primary-soft, rgba(78, 107, 93, 0.1));
-        color: var(--color-primary, #4e6b5d);
+        background-color: var(--color-sage-soft, rgba(165, 179, 135, 0.2));
+        color: var(--color-deep-olive, #2E3D28);
+        border: 1px solid var(--color-sage-border, rgba(165, 179, 135, 0.4));
         padding: 0.35rem 0.85rem;
         border-radius: var(--radius-full, 9999px);
         font-size: 0.8rem;
         font-weight: 600;
         &::after { display: none; }
         &:hover {
-          background-color: var(--color-primary, #4e6b5d);
-          color: var(--color-white, #fff);
+          background-color: var(--color-deep-olive, #2E3D28);
+          color: var(--color-soft-white, #E8E7DF);
+          border-color: var(--color-deep-olive);
         }
       }
     }
@@ -316,8 +322,8 @@ import { WishlistService } from '../../../core/services/wishlist.service';
         transition: all 0.2s;
 
         &:focus {
-          border-color: var(--color-primary, #4e6b5d);
-          box-shadow: 0 0 0 2px var(--color-primary-soft, rgba(78, 107, 93, 0.1));
+          border-color: var(--color-sage, #A5B387);
+          box-shadow: 0 0 0 3px var(--color-sage-soft, rgba(165, 179, 135, 0.2));
         }
       }
 
@@ -326,13 +332,13 @@ import { WishlistService } from '../../../core/services/wishlist.service';
         right: 0.75rem;
         background: none;
         border: none;
-        color: var(--color-muted, #646d68);
+        color: var(--color-muted, #5C6B55);
         cursor: pointer;
         display: flex;
         align-items: center;
 
         &:hover {
-          color: var(--color-primary, #4e6b5d);
+          color: var(--color-deep-olive, #2E3D28);
         }
       }
     }
@@ -347,7 +353,7 @@ import { WishlistService } from '../../../core/services/wishlist.service';
       position: relative;
       background: none;
       border: none;
-      color: var(--color-charcoal, #1c211e);
+      color: var(--color-deep-olive, #2E3D28);
       cursor: pointer;
       padding: 0.4rem;
       display: flex;
@@ -357,16 +363,16 @@ import { WishlistService } from '../../../core/services/wishlist.service';
       transition: all 0.2s;
 
       &:hover {
-        background-color: var(--color-beige, #f4efe6);
-        color: var(--color-primary, #4e6b5d);
+        background-color: var(--color-sage-soft, rgba(165, 179, 135, 0.2));
+        color: var(--color-deep-olive-dark, #1A2417);
       }
 
       .badge-count {
         position: absolute;
         top: 0;
         right: 0;
-        background-color: var(--color-primary, #4e6b5d);
-        color: var(--color-white, #fff);
+        background-color: var(--color-sage, #A5B387);
+        color: var(--color-deep-olive-dark, #1A2417);
         font-size: 0.65rem;
         font-weight: 700;
         width: 17px;
@@ -375,6 +381,7 @@ import { WishlistService } from '../../../core/services/wishlist.service';
         display: flex;
         align-items: center;
         justify-content: center;
+        box-shadow: 0 1px 4px rgba(46, 61, 40, 0.2);
       }
     }
 
@@ -423,11 +430,12 @@ import { WishlistService } from '../../../core/services/wishlist.service';
         align-self: flex-start;
         font-size: 0.65rem;
         padding: 0.15rem 0.5rem;
-        background-color: var(--color-primary-soft, rgba(78, 107, 93, 0.1));
-        color: var(--color-primary, #4e6b5d);
+        background-color: rgba(165, 179, 135, 0.25);
+        color: var(--color-deep-olive, #2E3D28);
         font-weight: 700;
         border-radius: var(--radius-full, 9999px);
         margin-top: 0.25rem;
+        border: 1px solid var(--color-sage, #A5B387);
       }
     }
 
@@ -440,16 +448,16 @@ import { WishlistService } from '../../../core/services/wishlist.service';
         font-size: 0.875rem;
         padding: 0.4rem 0.5rem;
         border-radius: var(--radius-xs, 4px);
-        color: var(--color-charcoal, #1c211e);
+        color: var(--color-deep-olive, #2E3D28);
         &:hover {
-          background-color: var(--color-beige, #f4efe6);
-          color: var(--color-primary, #4e6b5d);
+          background-color: rgba(165, 179, 135, 0.2);
+          color: var(--color-deep-olive, #2E3D28);
         }
       }
 
       .admin-link {
         font-weight: 600;
-        color: var(--color-primary, #4e6b5d);
+        color: var(--color-deep-olive, #2E3D28);
       }
 
       .logout-btn {
@@ -579,16 +587,17 @@ import { WishlistService } from '../../../core/services/wishlist.service';
       max-width: 330px;
       height: 100vh;
       height: 100dvh;
-      background: var(--color-ivory, #faf7f2);
+      background: var(--color-soft-white, #E8E7DF);
       padding: 1.5rem 1.25rem;
       display: flex;
       flex-direction: column;
       animation: slideRight 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-      box-shadow: 6px 0 30px rgba(0, 0, 0, 0.25);
+      box-shadow: 6px 0 30px rgba(46, 61, 40, 0.2);
       overflow-y: auto;
       overscroll-behavior: contain;
       -webkit-overflow-scrolling: touch;
       touch-action: pan-y;
+      border-right: 1px solid rgba(165, 179, 135, 0.35);
     }
 
     .drawer-header {
@@ -597,7 +606,7 @@ import { WishlistService } from '../../../core/services/wishlist.service';
       align-items: center;
       margin-bottom: 1.5rem;
       padding-bottom: 1rem;
-      border-bottom: 1px solid var(--color-border, #e8e2d8);
+      border-bottom: 1px solid rgba(165, 179, 135, 0.3);
     }
 
     .close-drawer {
@@ -605,7 +614,7 @@ import { WishlistService } from '../../../core/services/wishlist.service';
       border: none;
       font-size: 1.5rem;
       cursor: pointer;
-      color: var(--color-charcoal, #1c211e);
+      color: var(--color-deep-olive, #2E3D28);
       padding: 0.25rem;
       line-height: 1;
     }
@@ -619,16 +628,17 @@ import { WishlistService } from '../../../core/services/wishlist.service';
       a {
         font-size: 1.05rem;
         font-weight: 500;
-        color: var(--color-charcoal, #1c211e);
+        color: var(--color-deep-olive, #2E3D28);
         transition: color 0.15s;
 
         &:hover, &:active {
-          color: var(--color-primary, #4e6b5d);
+          color: #1F2A1B;
+          font-weight: 600;
         }
       }
 
       .admin-drawer-link {
-        color: var(--color-primary, #4e6b5d);
+        color: var(--color-deep-olive, #2E3D28);
         font-weight: 600;
       }
     }

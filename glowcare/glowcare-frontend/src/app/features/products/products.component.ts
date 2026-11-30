@@ -263,28 +263,30 @@ import { ProductCardComponent } from '../../shared/components/product-card/produ
   `,
   styles: [`
     .products-hero {
-      background: linear-gradient(180deg, var(--color-ivory, #faf7f2) 0%, var(--color-beige, #f4efe6) 100%);
-      padding: 3rem 0;
+      background: var(--color-soft-white, #E8E7DF);
+      padding: 3.5rem 0;
       text-align: center;
-      border-bottom: 1px solid var(--color-border, #e8e2d8);
+      border-bottom: 1px solid var(--color-border, rgba(46, 61, 40, 0.1));
 
       .hero-sub {
-        font-size: 0.775rem;
-        letter-spacing: 0.15em;
+        font-size: 0.75rem;
+        letter-spacing: 0.2em;
         font-weight: 700;
-        color: var(--color-accent-gold, #c6a779);
+        color: var(--color-sage-dark, #7D8E60);
         display: block;
         margin-bottom: 0.5rem;
       }
 
       h1 {
         margin-bottom: 0.75rem;
+        color: var(--color-deep-olive, #2E3D28);
       }
 
       p {
         max-width: 600px;
         margin: 0 auto;
         font-size: 1.05rem;
+        color: var(--color-muted, #5C6B55);
       }
     }
 
@@ -299,11 +301,11 @@ import { ProductCardComponent } from '../../shared/components/product-card/produ
       justify-content: space-between;
       margin-bottom: 1.5rem;
       padding-bottom: 1rem;
-      border-bottom: 1px solid var(--color-border, #e8e2d8);
+      border-bottom: 1px solid var(--color-border, rgba(46, 61, 40, 0.1));
 
       .product-count-note {
         font-size: 0.85rem;
-        color: var(--color-muted, #646d68);
+        color: var(--color-muted, #5C6B55);
       }
     }
 
@@ -316,9 +318,9 @@ import { ProductCardComponent } from '../../shared/components/product-card/produ
 
     /* Filter Sidebar */
     .filter-sidebar {
-      background: var(--color-white, #fff);
-      border: 1px solid var(--color-border, #e8e2d8);
-      border-radius: var(--radius-md, 14px);
+      background: var(--color-soft-white-pure, #FAF9F5);
+      border: 1px solid var(--color-border, rgba(46, 61, 40, 0.1));
+      border-radius: var(--radius-md, 16px);
       padding: 1.75rem;
       position: sticky;
       top: 90px;
@@ -331,7 +333,7 @@ import { ProductCardComponent } from '../../shared/components/product-card/produ
     .filter-section {
       margin-bottom: 1.75rem;
       padding-bottom: 1.25rem;
-      border-bottom: 1px solid var(--color-border-subtle, #f0ebe2);
+      border-bottom: 1px solid var(--color-border-subtle, rgba(165, 179, 135, 0.25));
 
       &:last-of-type {
         border-bottom: none;
@@ -339,11 +341,11 @@ import { ProductCardComponent } from '../../shared/components/product-card/produ
     }
 
     .filter-title {
-      font-size: 0.85rem;
+      font-size: 0.825rem;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--color-charcoal, #1c211e);
+      letter-spacing: 0.1em;
+      color: var(--color-deep-olive, #2E3D28);
       margin-bottom: 0.85rem;
       display: block;
     }
@@ -355,12 +357,15 @@ import { ProductCardComponent } from '../../shared/components/product-card/produ
         width: 100%;
         padding: 0.65rem 2rem 0.65rem 0.85rem;
         font-size: 0.85rem;
-        border: 1px solid var(--color-border, #e8e2d8);
+        border: 1px solid var(--color-border, rgba(46, 61, 40, 0.1));
         border-radius: var(--radius-sm, 8px);
+        background: var(--color-soft-white, #E8E7DF);
+        color: var(--color-deep-olive, #2E3D28);
         outline: none;
 
         &:focus {
-          border-color: var(--color-primary, #4e6b5d);
+          border-color: var(--color-sage, #A5B387);
+          box-shadow: 0 0 0 2px var(--color-sage-soft);
         }
       }
 
@@ -371,7 +376,7 @@ import { ProductCardComponent } from '../../shared/components/product-card/produ
         transform: translateY(-50%);
         background: none;
         border: none;
-        color: var(--color-muted, #646d68);
+        color: var(--color-muted, #5C6B55);
         cursor: pointer;
       }
     }
@@ -379,46 +384,48 @@ import { ProductCardComponent } from '../../shared/components/product-card/produ
     .filter-options {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.4rem;
+      gap: 0.45rem;
     }
 
     .filter-chip {
-      background: var(--color-beige, #f4efe6);
+      background: var(--color-soft-white, #E8E7DF);
       border: 1px solid transparent;
-      color: var(--color-charcoal, #1c211e);
+      color: var(--color-deep-olive, #2E3D28);
       font-size: 0.775rem;
       font-weight: 500;
       padding: 0.4rem 0.85rem;
       border-radius: var(--radius-full, 9999px);
       cursor: pointer;
-      transition: all 0.15s ease;
+      transition: all 0.2s ease;
 
       &:hover {
-        background-color: var(--color-beige-dark, #e8e0d2);
+        background-color: var(--color-sage-soft, rgba(165, 179, 135, 0.2));
+        color: var(--color-deep-olive-dark, #1A2417);
       }
 
       &.active {
-        background-color: var(--color-primary, #4e6b5d);
-        color: var(--color-white, #fff);
+        background-color: var(--color-deep-olive, #2E3D28);
+        color: var(--color-soft-white-pure, #FAF9F5);
+        font-weight: 600;
       }
     }
 
     .price-slider-wrap {
       .range-slider {
         width: 100%;
-        accent-color: var(--color-primary, #4e6b5d);
+        accent-color: var(--color-deep-olive, #2E3D28);
       }
 
       .price-labels {
         display: flex;
         justify-content: space-between;
         font-size: 0.75rem;
-        color: var(--color-muted, #646d68);
+        color: var(--color-muted, #5C6B55);
         margin-top: 0.25rem;
 
         .current-price-val {
           font-weight: 700;
-          color: var(--color-primary, #4e6b5d);
+          color: var(--color-deep-olive, #2E3D28);
         }
       }
     }
@@ -428,7 +435,7 @@ import { ProductCardComponent } from '../../shared/components/product-card/produ
       align-items: center;
       gap: 0.5rem;
       font-size: 0.875rem;
-      color: var(--color-charcoal, #1c211e);
+      color: var(--color-deep-olive, #2E3D28);
       cursor: pointer;
     }
 
@@ -454,8 +461,9 @@ import { ProductCardComponent } from '../../shared/components/product-card/produ
     }
 
     .active-tag {
-      background: var(--color-primary-soft, rgba(78, 107, 93, 0.1));
-      color: var(--color-primary, #4e6b5d);
+      background: var(--color-sage-soft, rgba(165, 179, 135, 0.2));
+      color: var(--color-deep-olive, #2E3D28);
+      border: 1px solid var(--color-sage-border, rgba(165, 179, 135, 0.45));
       font-size: 0.775rem;
       font-weight: 600;
       padding: 0.3rem 0.75rem;
@@ -495,7 +503,8 @@ import { ProductCardComponent } from '../../shared/components/product-card/produ
         outline: none;
 
         &:focus {
-          border-color: var(--color-primary, #4e6b5d);
+          border-color: var(--color-deep-olive, #2E3D28);
+          box-shadow: 0 0 0 3px rgba(165, 179, 135, 0.25);
         }
       }
     }
@@ -523,31 +532,31 @@ import { ProductCardComponent } from '../../shared/components/product-card/produ
       margin-top: 3.5rem;
 
       .btn-page {
-        background: var(--color-white, #fff);
-        border: 1px solid var(--color-border, #e8e2d8);
-        color: var(--color-charcoal, #1c211e);
-        min-width: 38px;
-        height: 38px;
+        background: rgba(255, 255, 255, 0.85);
+        border: 1px solid rgba(165, 179, 135, 0.35);
+        color: var(--color-deep-olive, #2E3D28);
+        min-width: 40px;
+        height: 40px;
         padding: 0 0.5rem;
-        border-radius: var(--radius-sm, 8px);
+        border-radius: 10px;
         font-size: 0.875rem;
-        font-weight: 500;
+        font-weight: 600;
         cursor: pointer;
         transition: all 0.2s;
 
         &:hover:not(:disabled) {
-          background-color: var(--color-beige, #f4efe6);
-          border-color: var(--color-primary, #4e6b5d);
+          background-color: rgba(165, 179, 135, 0.2);
+          border-color: var(--color-deep-olive, #2E3D28);
         }
 
         &.active {
-          background-color: var(--color-primary, #4e6b5d);
-          color: var(--color-white, #fff);
-          border-color: var(--color-primary, #4e6b5d);
+          background-color: var(--color-deep-olive, #2E3D28);
+          color: #FAF9F5;
+          border-color: var(--color-deep-olive, #2E3D28);
         }
 
         &:disabled {
-          opacity: 0.4;
+          opacity: 0.35;
           cursor: not-allowed;
         }
       }
