@@ -700,7 +700,7 @@ export class ProfileComponent implements OnInit {
           city: this.editCity,
           state: this.editState,
           postalCode: this.editPostal,
-          country: 'United States',
+          country: 'India',
           isDefault: true
         }
       ]

@@ -54,7 +54,7 @@ import { AuthService } from '../../../core/services/auth.service';
                 type="tel"
                 formControlName="phone"
                 class="form-control"
-                placeholder="+1 (555) 019-2834"
+                placeholder="+91 98765 43210"
               />
             </div>
 

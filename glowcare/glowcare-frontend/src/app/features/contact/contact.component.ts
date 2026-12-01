@@ -97,7 +97,7 @@ import { ToastService } from '../../core/services/toast.service';
                   <span class="info-icon">📍</span>
                   <div>
                     <strong>Headquarters Apothecary</strong>
-                    <p>742 Evergreen Botanical Way, Suite 400<br/>Beverly Hills, CA 90210</p>
+                    <p>402 Botanical Plaza, SG Highway<br/>Ahmedabad, Gujarat 380054, India</p>
                   </div>
                 </div>
 
@@ -113,7 +113,7 @@ import { ToastService } from '../../core/services/toast.service';
                   <span class="info-icon">📞</span>
                   <div>
                     <strong>Direct Advisory Line</strong>
-                    <p>+1 (800) 456-RUBY (7829)</p>
+                    <p>+91 98765 43210</p>
                   </div>
                 </div>
 
@@ -121,7 +121,7 @@ import { ToastService } from '../../core/services/toast.service';
                   <span class="info-icon">⏰</span>
                   <div>
                     <strong>Esthetician Hours</strong>
-                    <p>Monday – Friday: 8:00 AM – 6:00 PM PST<br/>Saturday: 10:00 AM – 3:00 PM PST</p>
+                    <p>Monday – Friday: 9:30 AM – 6:30 PM IST<br/>Saturday: 10:00 AM – 4:00 PM IST</p>
                   </div>
                 </div>
               </div>

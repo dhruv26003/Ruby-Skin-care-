@@ -78,7 +78,7 @@ import { ToastService } from '../../core/services/toast.service';
                     type="tel"
                     formControlName="phone"
                     class="form-control"
-                    placeholder="+1 (555) 019-2834"
+                    placeholder="+91 98765 43210"
                   />
                   @if (f['phone'].touched && f['phone'].invalid) {
                     <span class="form-error">A contact phone number is required for shipping updates.</span>
@@ -100,7 +100,7 @@ import { ToastService } from '../../core/services/toast.service';
                     type="text"
                     formControlName="street"
                     class="form-control"
-                    placeholder="124 Magnolia Blossom Lane, Apt 4B"
+                    placeholder="402 Botanical Plaza, SG Highway"
                   />
                   @if (f['street'].touched && f['street'].invalid) {
                     <span class="form-error">Please provide your complete street address.</span>
@@ -115,7 +115,7 @@ import { ToastService } from '../../core/services/toast.service';
                       type="text"
                       formControlName="city"
                       class="form-control"
-                      placeholder="Austin"
+                      placeholder="Ahmedabad"
                     />
                     @if (f['city'].touched && f['city'].invalid) {
                       <span class="form-error">City is required.</span>
@@ -129,7 +129,7 @@ import { ToastService } from '../../core/services/toast.service';
                       type="text"
                       formControlName="state"
                       class="form-control"
-                      placeholder="TX"
+                      placeholder="Gujarat"
                     />
                     @if (f['state'].touched && f['state'].invalid) {
                       <span class="form-error">State is required.</span>
@@ -642,7 +642,7 @@ export class CheckoutComponent implements OnInit {
         city: formVals.city,
         state: formVals.state,
         postalCode: formVals.postalCode,
-        country: formVals.country || 'United States'
+        country: formVals.country || 'India'
       },
       couponCode: this.cartService.coupon()?.code,
       paymentMethod: this.selectedPaymentMethod === 'demo_card' ? 'Demo Card Simulator' : 'Cash On Delivery',
